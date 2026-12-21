@@ -16,7 +16,8 @@ export function journey() {
   const prefersReduced=matchMedia('(prefers-reduced-motion:reduce)');
   let paused=prefersReduced.matches, sceneNumber=-1, progress=0, target=0, visible=true;
   let tick=0, time=0, last=0, pointer=null, drag=0, pitch=0;
-  let prevBeat=0, audio, sound=false, renderer, graphics=null;
+  let audio, sound=false, soundTimer, renderer, graphics=null;
+  let quality=1, slowFrames=0;
   const mouse=new T.Vector2(.5,.5),look=mouse.clone(),tap=new T.Vector3(.5,.5,-10);
   let width=1,height=1, hovering=false, cursor=0, hintTimer;
   const hint=find('.dragHint');
@@ -43,12 +44,25 @@ export function journey() {
     sound=!sound;
     toggle.setAttribute('aria-pressed',sound);
     if(sound) await audio.resume(); else await audio.suspend();
-    schedule();
+    syncSound();
   };
-  function thump(){
-    if(!sound||document.hidden||audio.state!=='running')return;
+  function phase(ms){
+    return (ms*Number(find('#teaserRate').textContent)/60000)%1;
+  }
+  // Schedule the two sounds on the audio clock, independently of GPU speed.
+  function syncSound(){
+    clearTimeout(soundTimer);
+    if(!sound||document.hidden||audio.state!=='running'||find('dialog[open]'))return;
+    const now=performance.now();
+    const period=60000/Number(find('#teaserRate').textContent);
+    const wait=(1-phase(now))*period;
+    if(wait>180){
+      soundTimer=setTimeout(syncSound,wait-120);
+      return;
+    }
+    soundTimer=setTimeout(syncSound,wait+period-120);
     for(const delay of [0,.149]){
-      const t=audio.currentTime+delay;
+      const t=audio.currentTime+wait/1000+delay;
       const osc=audio.createOscillator(),env=audio.createGain();
       osc.frequency.setValueAtTime(delay?92:117,t);
       osc.frequency.exponentialRampToValueAtTime(44,t+.15);
@@ -96,7 +110,7 @@ export function journey() {
   }
   function size(){
     width=screen.clientWidth; height=screen.clientHeight;
-    const scale=Math.min(devicePixelRatio,1.65,1740/Math.max(width,height));
+    const scale=quality*Math.min(devicePixelRatio,1.65,1740/Math.max(width,height));
     if(graphics){
       renderer.setPixelRatio(scale);
       renderer.setSize(width,height,false);
@@ -104,6 +118,8 @@ export function journey() {
       graphics.camera.updateProjectionMatrix();
       graphics.u.pixel.value=clamp(Math.min(width/1080,height/750),.7,1.35)*scale;
       graphics.u.screen.value.set(width,height);
+      const geometry=graphics.points.geometry;
+      geometry.setDrawRange(0,Math.floor(geometry.attributes.position.count*quality));
     }
     scroll();
   }
@@ -139,15 +155,15 @@ export function journey() {
   canvas.onpointerleave=()=>{hovering=false;hint.hidden=true;mouse.set(.5,.5);schedule()};
   canvas.onpointercancel=canvas.onpointerup=canvas.onlostpointercapture=()=>{pointer=null;};
   canvas.ondblclick=()=>{drag=pitch=0;schedule()};
-  let lastRender=0,turn=0,tilt=0;
-  function render(beat){
+  let turn=0,tilt=0;
+  function render(beat,dt=0){
     const {model,scene,camera,u}=graphics;
     const p=paused?sceneNumber:progress;
     const x=smooth(.03,.98,p), y=smooth(1.07,1.99,p), z=smooth(2.09,2.89,p);
     const mobile=narrow.matches, aspect=width/height;
     const quiet=paused?0:1;
     const pan=(look.x-.5)*.25*quiet, lift=(look.y-.5)*.19*quiet;
-    const response=paused?1:.22;
+    const response=paused?1:1-Math.exp(-dt*15);
     turn+=(drag-turn)*response;
     tilt+=(pitch-tilt)*response;
     const bob=.06*Math.sin(time*1.2)*quiet;
@@ -181,27 +197,34 @@ export function journey() {
   }
   function frame(now){
     tick=0;
-    if(document.hidden||find('dialog[open]')||(!visible&&!sound)) return;
-    const dt=clamp(now-last,0,80)*.001;
+    if(document.hidden||find('dialog[open]')||!visible) {last=0;return;}
+    const elapsed=last?now-last:16;
+    const dt=clamp(elapsed,0,220)*.001;
+    // Preserve readable HTML and reduce only the WebGL drawing buffer on slow GPUs.
+    if(graphics&&!paused&&quality>.61){
+      slowFrames=elapsed>42?slowFrames+(elapsed>130?2:1):Math.max(0,slowFrames-1);
+      if(slowFrames>=10){
+        quality=(elapsed>130 || quality<1) ? .60 : .79;
+        slowFrames=0;
+        size();
+      }
+    }
     last=now;
     const delta=target-progress;
     if(delta) compose(Math.abs(delta)<.0006?target:progress+delta*(1-Math.exp(-dt*11)));
     look.lerp(mouse,paused?1:1-Math.exp(-dt*10));
     if(!paused)time+=dt;
-    const fraction=(now/1000*Number(find('#teaserRate').textContent)/60)%1;
-    if(fraction<prevBeat)thump();
-    prevBeat=fraction;
+    const fraction=phase(now);
     const beat=paused?0:Math.exp(-fraction*13)+.59*Math.exp(-Math.abs(fraction-.195)*22);
-    if(visible && graphics && (!paused||!sound||now-lastRender>=100)){
-      lastRender=now;
-      render(beat);
-    }
-    if((visible && graphics && !paused)||sound)schedule();
+    if(graphics)render(beat,dt);
+    if(graphics&&!paused)schedule();
   }
   window.addEventListener('scroll',scroll,{passive:true});
   window.addEventListener('resize',size);
-  document.addEventListener('visibilitychange',schedule);
-  document.querySelectorAll('dialog').forEach(el=>el.addEventListener('close',schedule));
+  function resume(){last=0;syncSound();schedule();}
+  document.addEventListener('visibilitychange',resume);
+  document.querySelectorAll('dialog').forEach(el=>el.addEventListener('close',resume));
+  document.querySelectorAll('.segments button').forEach(el=>el.addEventListener('click',syncSound));
   size();
   motionState();
   const ctx=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});
@@ -215,7 +238,7 @@ export function journey() {
   const model=strap(true);
   const {points,u}=current(narrow.matches?8200:16000);
   scene.add(model,points);
-  graphics={scene,model,camera,u};
+  graphics={scene,model,camera,u,points};
   size();
   render(0);
   screen.classList.add('active');

@@ -60,6 +60,31 @@ const {chromium} = require('playwright-core');
       await page.waitForFunction(i=>document.querySelector('.cinema').dataset.scene===i,scene);
       assert.equal(await page.locator('.chapter:not([inert])').count(),1);
     }
+    if (hasWebGL) {
+      const pressed=selector=>page.locator(selector).getAttribute('aria-pressed');
+      assert.equal(await pressed('#motion'),'true');
+      await click('#motion');
+      assert.equal(await pressed('#motion'),'false');
+      if (await page.isVisible('#sound')) {
+        await click('#sound');
+        assert.equal(await pressed('#sound'),'true');
+      }
+      for(const chapter of ['#approach','#inside','#rhythm']){
+        await click('#next');
+        await page.waitForFunction(hash=>location.hash===hash &&
+          document.querySelector('.chapter:not([inert])').style.opacity==='1' &&
+          document.querySelector('#next').hash!==hash,chapter);
+      }
+      assert.equal(await page.locator('.cinema').getAttribute('data-scene'),'3');
+      if (await page.isVisible('#sound')) {
+        await click('#sound');
+        assert.equal(await pressed('#sound'),'false');
+      }
+      await click('#motion');
+      await click('header .brand');
+      await page.waitForFunction(()=>document.querySelector('.cinema').dataset.scene==='0');
+      console.log('PASS motion controls, sound toggle and animated chapter links');
+    }
     await click('.inspectButton');
     assert.ok(await page.isVisible('#inspect'));
     if(hasWebGL){
