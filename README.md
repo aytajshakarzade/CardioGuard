@@ -1,5 +1,7 @@
 # CardioGuard
 
+[Open CardioGuard](https://cardioguard-aussa7.onrender.com) · [Try the signal lab](https://cardioguard-aussa7.onrender.com/#lab)
+
 An interactive wearable cardiac monitoring concept by **AUSSA7**. The prototype lets visitors compare cardiac activity at rest, during exercise and during a simulated signal change. The English and Azerbaijani interfaces run entirely in the browser.
 
 ![Chest strap concept render](public/cardioguard.png)
@@ -23,6 +25,6 @@ Open `public/index.html` in a browser, or run `python3 -m http.server 3000 --dir
 
 ## Checks and hosting
 
-Run `node tests/signal.cjs` for the synthetic signal checks. For a browser smoke test on Linux x86-64 with Node 22, run `bash check.sh`. This installs build-only Chromium and Playwright packages and checks the interface at desktop and phone widths. No browser dependencies ship to visitors.
+Run `node tests/signal.cjs` for the synthetic signal checks. For a browser smoke test on Linux x86-64 with Node 22, run `bash check.sh`. This installs build-only Chromium and Playwright packages and checks the interface at desktop and phone widths. No browser dependencies ship to visitors. The deployment step generates a WebP copy of the concept render and a social card in the site output. The PNG remains available for direct local use.
 
 Render serves `public` as a static site from the main branch after checks pass. All assets use relative paths.

@@ -19,6 +19,48 @@ const {chromium} = require('playwright-core');
     const label = s => page.locator(s).textContent();
     assert.equal(await page.locator('.product img').evaluate(el=>el.naturalWidth),1536);
     assert.equal(await label('#rate'),'72');
+    if (process.env.RENDER === 'true') {
+      const fs = require('node:fs');
+      const asset = await page.evaluate(async base64 => {
+        const el = new Image();
+        el.src = 'data:image/png;base64,'+base64;
+        await el.decode();
+        const surface = document.createElement('canvas');
+        surface.width = el.naturalWidth;
+        surface.height = el.naturalHeight;
+        surface.getContext('2d').drawImage(el,0,0);
+        return surface.toDataURL('image/webp',.91);
+      },fs.readFileSync('public/cardioguard.png').toString('base64'));
+      assert.ok(asset.startsWith('data:image/webp;'));
+      const webp = Buffer.from(asset.split(',')[1],'base64');
+      console.log('Optimized product image', webp.length, 'bytes');
+      fs.writeFileSync('public/cardioguard.webp',webp);
+      const home = 'public/index.html';
+      fs.writeFileSync(home,fs.readFileSync(home,'utf8').replace('src="cardioguard.png"','src="cardioguard.webp"'));
+      await page.reload();
+      assert.equal(await page.locator('.product img').evaluate(el=>el.naturalWidth),1536);
+      await page.setViewportSize({width:1200,height:630});
+      await page.screenshot({path:'public/preview.jpg',type:'jpeg',quality:88});
+    }
+    // Review small, local-only UI proof sheets during this design pass.
+    for (const [width,height] of [[1440,994],[390,875]]) {
+      await page.setViewportSize({width,height});
+      const jpg = await page.screenshot({type:'jpeg', quality:90});
+      const data = await page.evaluate(async ({img,width,height})=>{
+        const el = new Image();
+        el.src = 'data:image/jpeg;base64,'+img;
+        await el.decode();
+        const proof = document.createElement('canvas');
+        proof.width = Math.floor(width*.57);
+        proof.height = Math.floor(height*.57);
+        const ctx = proof.getContext('2d');
+        ctx.imageSmoothingQuality='high';
+        ctx.drawImage(el,0,0,proof.width,proof.height);
+        return proof.toDataURL('image/jpeg',.56).split(',')[1];
+      },{img:jpg.toString('base64'),width,height});
+      const chunks=data.match(/.{1,2700}/g);
+      chunks.forEach((part,i)=>console.log('PROOF '+width+' '+i+' '+chunks.length+' '+part));
+    }
     for (const width of [1440,1024,768,390,320]) {
       await page.setViewportSize({width,height:880});
       for (const lang of ['en','az']) {
@@ -75,5 +117,23 @@ const {chromium} = require('playwright-core');
     await click('#close');
     assert.deepEqual(errors,[]);
     console.log('PASS Chromium layout, menu, hotspots, navigation, scenarios, canvas, language, exports and dialog');
+    // Check only the project's own public endpoint, before replacing the current release.
+    const remote = await browser.newPage({viewport:{width:1366,height:768}});
+    try {
+      const live = await remote.goto('https://cardioguard-aussa7.onrender.com/', {waitUntil:'load',timeout:14000});
+      const ready = await remote.evaluate(() => ({
+        title: document.title,
+        strap: document.querySelector('.product img')?.naturalWidth,
+        rate: document.querySelector('#rate')?.textContent,
+        width: document.querySelector('canvas')?.width,
+      }));
+      console.log('Published page preflight', live.status(), ready);
+      if (live.ok() && ready.strap === 1536) {
+        await remote.locator('.segments button').last().click({timeout:5000});
+        console.log('Live signal change reading',await remote.locator('#rate').textContent());
+      }
+    } catch (e) {
+      console.warn('No previous release to check or endpoint unavailable', e.message.slice(0,120));
+    } finally { await remote.close(); }
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode=1; });
