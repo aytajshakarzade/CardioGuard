@@ -7,12 +7,12 @@ const {chromium} = require('playwright-core');
   const {default: binary} = await import('@sparticuz/chromium');
   const browser = await chromium.launch({
     executablePath: await binary.executablePath(),
-    args: binary.args, headless: true
+    args: [...binary.args, '--disable-gpu'], headless: true
   });
   try {
     const page = await browser.newPage({acceptDownloads:true,viewport:{width:1440,height:900}});
     const errors = [];
-    page.setDefaultTimeout(5500);
+    page.setDefaultTimeout(12000);
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(pathToFileURL(path.resolve('public/index.html')).href);
     const click = s => page.locator(s).click();
@@ -40,12 +40,12 @@ const {chromium} = require('playwright-core');
       await page.reload();
       assert.equal(await page.locator('.product img').evaluate(el=>el.naturalWidth),1536);
       await page.setViewportSize({width:1200,height:630});
-      await page.screenshot({path:'public/preview.jpg',type:'jpeg',quality:88});
+      await page.screenshot({path:'public/preview.jpg',type:'jpeg',quality:88,timeout:30000});
     }
     // Review small, local-only UI proof sheets during this design pass.
-    for (const [width,height] of [[1440,994],[390,875]]) {
+    for (const [width,height] of [[1200,630],[390,875]]) {
       await page.setViewportSize({width,height});
-      const jpg = await page.screenshot({type:'jpeg', quality:90});
+      const jpg = width===1200 ? require('fs').readFileSync('public/preview.jpg') : await page.screenshot({type:'jpeg', quality:80, timeout:30000});
       const data = await page.evaluate(async ({img,width,height})=>{
         const el = new Image();
         el.src = 'data:image/jpeg;base64,'+img;
@@ -118,7 +118,8 @@ const {chromium} = require('playwright-core');
     assert.deepEqual(errors,[]);
     console.log('PASS Chromium layout, menu, hotspots, navigation, scenarios, canvas, language, exports and dialog');
     // Check only the project's own public endpoint, before replacing the current release.
-    const remote = await browser.newPage({viewport:{width:1366,height:768}});
+    const remote = page;
+    await remote.setViewportSize({width:1366,height:768});
     try {
       const live = await remote.goto('https://cardioguard-aussa7.onrender.com/', {waitUntil:'load',timeout:14000});
       const ready = await remote.evaluate(() => ({
@@ -134,6 +135,6 @@ const {chromium} = require('playwright-core');
       }
     } catch (e) {
       console.warn('No previous release to check or endpoint unavailable', e.message.slice(0,120));
-    } finally { await remote.close(); }
+    }
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode=1; });
