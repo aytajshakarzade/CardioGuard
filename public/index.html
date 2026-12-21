@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CardioGuard — Wearable heart monitoring concept</title>
 <meta name="description" content="Explore a wearable heart monitoring concept from team AUSSA7. Compare simulated ECG signals at rest, during exercise and with a change in the waveform.">
-<meta name="theme-color" content="#030b13">
-<meta property="og:title" content="CardioGuard — Every beat tells a story">
+<meta name="theme-color" content="#eef1f5">
+<meta property="og:title" content="CardioGuard — A closer look at the heartbeat">
 <meta property="og:description" content="An interactive cardiac monitoring prototype by AUSSA7. Try the signal lab with synthetic heartbeats.">
 <link rel="canonical" href="https://cardioguard-aussa7.onrender.com/">
 <meta property="og:url" content="https://cardioguard-aussa7.onrender.com/">
@@ -23,39 +23,57 @@
 <body id="overview">
 <a class="skip" href="#lab"><span data-az="Demoya keç">Skip to demo</span></a>
 <header>
-  <div class="wrap bar">
+  <div class="bar">
     <a class="brand" href="#overview"><svg width="41" height="41" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 3C15 6 10 7 4 8c0 13 1 21 16 29C35 29 36 21 36 8 30 7 25 6 20 3Z" fill="#57ecf1" stroke="none"/><path d="M3 20h9l3-6 5 13 4-17 4 10h9" stroke="#031522" stroke-width="2.7"/></svg>CardioGuard</a>
-    <nav id="links"><a href="#overview"><span data-az="İcmal">Overview</span></a><a href="#approach"><span data-az="İş prinsipi">How it works</span></a><a href="#lab"><span data-az="EKQ paneli">Signal lab</span></a><a href="#research"><span data-az="Tədqiqat">Research</span></a></nav>
     <div class="tools">
+      <button id="sound" aria-pressed="false" aria-label="Heartbeat sound"><i></i><i></i><i></i><i></i><i></i></button>
       <button class="language" id="language" aria-label="Azərbaycan dilinə keç"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>AZ</span></button>
-      <a class="btn dark" href="#lab"><span data-az="Demoya keç">Launch demo</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
-      <button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <a class="quick" href="#lab"><span data-az="EKQ paneli">Signal lab</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button id="menu" aria-controls="links" aria-expanded="false"><span data-az="Menyu">Menu</span><i></i></button>
     </div>
+    <nav id="links"><a href="#overview"><small>01</small><span data-az="Başlanğıc">Overview</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#approach"><small>02</small><span data-az="Kəmər">The wearable</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#inside"><small>03</small><span data-az="Sensorun daxilində">Inside the sensor</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#rhythm"><small>04</small><span data-az="Siqnal">The signal</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#lab"><small>05</small><span data-az="EKQ paneli">Signal lab</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#research"><small>06</small><span data-az="Tədqiqat">Research</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav>
   </div>
 </header>
 <main>
-
-  <div class="hero">
-    <div class="wrap intro">
-      <div class="pitch">
-        <div class="eyeline"><i></i><span data-az="Ürək monitorinqi prototipi">Cardiac monitoring prototype</span></div>
-        <h1><span data-az="Hər döyüntü">Every beat</span><br><em><span data-az="bir hekayədir.">tells a story.</span></em></h1>
-        <p><span data-az="Geyilə bilən cihaz infarktın erkən əlamətlərini aşkarlaya bilərmi? CardioGuard süni intellektin ürək ritmindəki dəyişiklikləri hərəkətin təsirindən necə ayıra biləcəyini araşdırır.">Could a wearable spot early signs of a heart attack? CardioGuard explores how AI could separate changes in heart activity from everyday movement.</span></p>
-        <div class="actions">
-          <button class="btn blue" data-view="0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg><span data-az="3D modelə bax">Explore in 3D</span></button>
-          <a class="btn outline" href="#lab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg><span data-az="Simulyasiyanı sına">Run simulation</span></a>
+<div class="sequence" id="journey">
+  <div id="approach" class="anchor"></div><div id="inside" class="anchor"></div><div id="rhythm" class="anchor"></div>
+  <div class="cinema" data-scene="0">
+    <div class="ambience"></div>
+    <h1 aria-label="CardioGuard"><span>Cardio</span><span>Guard</span></h1>
+    <div class="ground"></div>
+    <div class="still"><svg viewBox="0 0 240 220" aria-hidden="true"><path fill="#1aaee144" stroke="#5cf3ff" stroke-width="3" d="M120 204C39 141 9 107 9 69C9 9 81-9 120 42C159-9 231 9 231 69C231 107 200 141 120 204Z"/><path stroke="#96ffff" fill="none" stroke-width="4" d="M0 101H75L88 82L101 118L117 49L128 154L142 88L152 101H240"/></svg><img src="view-0.webp" alt="" width="1440" height="960" fetchpriority="high"></div>
+    <canvas id="show" aria-label="Interactive CardioGuard concept"></canvas>
+    <div class="dragHint" aria-hidden="true" hidden><span data-az="Çevir">Drag</span> ↔</div>
+    <div class="sceneUI">
+      <div class="chapter opening">
+        <div class="lead"><p><span data-az="İnfarkt əlamətlərini erkən aşkar etmək üçün kəmər konsepti.">A wearable concept for early cardiac warning signs.</span></p>
+          <button class="inspectButton" data-view="0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm9 5-9 5-9-5m9 5v10M7.5 4.5l9 5"/></svg><span data-az="Cihaza bax">Explore device</span></button>
         </div>
+        <a class="telemetry" href="#lab">
+          <div><i></i><strong id="teaserRate">72</strong> BPM <span class="sim"><span data-az="Simulyasiya">Simulated</span></span></div>
+          <canvas id="ribbon" aria-hidden="true"></canvas>
+        </a>
       </div>
-      <figure class="product">
-        <div class="aura"></div>
-        <div class="plinth" aria-hidden="true"><i></i></div>
-        <div id="mount">
+      <section class="chapter copy ch01" inert><div class="index"><b>01</b> / 03 &nbsp; <span data-az="Kəmər">Wearable</span></div>
+      <h2><span data-az="Ürəyə yaxın.">Close to the heart.</span></h2><p><span data-az="Sinə kəməri iki elektrodu dəri ilə təmasda saxlamalıdır. İlk sınaqda hərəkət zamanı aydın EKQ siqnalı almağın mümkünlüyünü yoxlamaq istəyirik.">A soft chest strap would keep two electrodes against the skin. Our first test is whether they can capture a clear ECG while the wearer moves.</span></p><button class="pass" data-view="2"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm9 5-9 5-9-5m9 5v10M7.5 4.5l9 5"/></svg><span data-az="Elektrodlara bax">View electrodes</span></button></section>
+    <section class="chapter copy ch02" inert><div class="index"><b>02</b> / 03 &nbsp; <span data-az="Sensorun quruluşu">Sensor design</span></div>
+      <h2><span data-az="Sensorun daxilində.">Inside the sensor.</span></h2><p><span data-az="Hərəkət sensoru nəbzin niyə dəyişdiyini anlamağa kömək edə bilər. Onun göstəricilərini EKQ ilə birləşdirib istifadəçinin adi ürək ritmi ilə müqayisə etməyi planlaşdırırıq.">A motion sensor could help explain a change in heart rate. We plan to pair its readings with the ECG and compare them with the wearer’s usual rhythm.</span></p><button class="pass" data-view="1"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm9 5-9 5-9-5m9 5v10M7.5 4.5l9 5"/></svg><span data-az="Sensora bax">Inspect sensor</span></button></section>
+    <section class="chapter copy ch03" inert><div class="index"><b>03</b> / 03 &nbsp; <span data-az="Təhlil">Interpretation</span></div>
+      <h2><span data-az="Ritm dəyişəndə.">A beat out of step.</span></h2><p><span data-az="Süni intellekt fiziki aktivliyin təsirini araşdırılmalı olan dəyişiklikdən ayıra bilərmi? Kəmərin infarkt əlamətlərini daha tez müəyyənləşdirməyə necə kömək edə biləcəyini araşdırırıq.">Could AI tell a change caused by exercise from one that needs review? We’re exploring whether a wearable could help people recognise warning signs of a heart attack earlier.</span></p><a class="pass" href="#lab"><span data-az="Simulyasiyanı sına">Try the simulation</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></section>
+
+      <div class="clues">
+        <a id="next" href="#approach"><b><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v18M5 14l7 7 7-7"/></svg></b><span id="nextText"><span data-az="Aşağı sürüşdür">Scroll to explore</span></span></a>
+      </div>
+      <div class="track"><span></span></div>
+      <button id="motion" aria-label="Pause motion" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M7 5v14l12-7Z"/></svg></button>
+    </div>
+  </div>
+</div>
+<div id="mount" hidden>
           <div id="viewer">
             <div class="stage">
               <img width="1440" height="960" alt="CardioGuard wearable chest strap" fetchpriority="high" src="view-0.webp" draggable="false">
               <canvas id="model" tabindex="0" aria-label="3D model. Use arrow keys to rotate, plus or minus to zoom, and Home to reset." hidden></canvas>
-              <button class="spot band" data-view="3" aria-label="Strap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
-              <button class="spot pod" data-view="1" aria-label="Sensor"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
             </div>
             <div class="toolbox">
               <span class="drag"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 8C-2 10 2 17 12 17S26 10 20 8M9 14l3 3-3 3M12 4v6"/></svg><span data-az="Çevirib baxın">Drag to rotate</span></span>
@@ -63,38 +81,11 @@
                 <button id="out" aria-label="Zoom out"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14"/></svg></button>
                 <button id="in" aria-label="Zoom in"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
                 <button id="reset" aria-label="Reset view"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M3 3v6h6M4 9a8.5 8.5 0 1 1 0 6"/></svg></button>
-                <button id="expand" data-view="0" aria-label="Open 3D viewer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 10V4h6M20 10V4h-6M20 14v6h-6M4 14v6h6"/></svg></button>
               </div>
             </div>
           </div>
         </div>
-      </figure>
-    </div>
-    <div class="wrap telemetry">
-      <div class="vitals">
-        <div class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21 3.5 12.5C-2 6 6 0 12 6c6-6 14 0 8.5 6.5Z"/></svg></div>
-        <div><div class="small"><span data-az="Ürək ritmi">Heart rate</span></div><strong id="teaserRate">72</strong> bpm</div>
-      </div>
-      <canvas id="ribbon" aria-hidden="true"></canvas>
-      <div class="source"><i></i><span data-az="Süni EKQ">Simulated ECG</span></div>
-      <a class="signal-link" href="#lab"><span data-az="EKQ paneli">Signal lab</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-    </div>
-  </div>
-  <section class="approach wrap" id="approach">
-    <div class="eyebrow"><span data-az="İş prinsipi">How it works</span></div>
-    <h2><span data-az="Ürək döyüntüsündən bildirişə">From heartbeat to alert</span></h2>
-    <div class="steps">
-      <article><svg class="drawing" aria-hidden="true" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="97" cy="60" rx="65" ry="25" transform="rotate(-14 97 60)" stroke-width="12" opacity=".2"/><g transform="rotate(-14 97 60)"><ellipse cx="97" cy="60" rx="65" ry="25"/><rect x="73" y="74" width="50" height="22" rx="11" fill="#0c1a2a"/><path d="M84 85h6l4-6 5 13 4-9 4 2h5"/></g><path d="M105 57q11-10 22-1m-27-6q16-14 32-1m-37-6q21-18 42-1"/></svg>
-        <h3><small>01</small> <span data-az="Qeyd">Capture</span></h3><p><span data-az="Yumşaq sinə kəməri ürəyin elektrik aktivliyini və bədən hərəkətini eyni vaxtda qeydə alacaq. Hərəkət zamanı siqnalın keyfiyyətini yoxlamağı planlaşdırırıq.">A soft chest strap would record the heart’s electrical activity alongside motion. We want to find out how well it works when the wearer moves.</span></p>
-      </article>
-      <article><svg class="drawing" aria-hidden="true" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="22" width="140" height="83" rx="13" fill="#0c1a2a"/><path d="M32 67h140M67 22v83m35-83v83m35-83v83" opacity=".16"/><path d="M40 63h16l6-5 6 5h7l4 8 5-38 6 50 5-20h7q7-12 14 0h14l5 5 4-25 5 30 4-10h14"/><path d="M40 90h8l6-5 9 5h24l8-4 8 4h16l10-8 7 8h26" stroke="#26b6ad"/></svg>
-        <h3><small>02</small> <span data-az="Müqayisə">Compare</span></h3><p><span data-az="Nəzərdə tutduğumuz süni intellekt siqnalı istifadəçinin adi ritmi ilə müqayisə edəcək və dəyişikliyin hərəkətlə bağlı olub-olmadığını araşdıracaq.">Our proposed AI would compare the signal with the wearer’s usual pattern and check whether movement could explain a change.</span></p>
-      </article>
-      <article><svg class="drawing" aria-hidden="true" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="65" y="9" width="65" height="103" rx="13" fill="#0c1a2a"/><path d="M90 17h16M92 103h12"/><rect x="41" y="34" width="116" height="49" rx="9" fill="#143447"/><circle cx="64" cy="58" r="13" fill="#1096ac"/><path d="M55 58h5l3-5 3 11 3-6h4" stroke="white"/><path d="M87 53h54m-54 11h37"/></svg>
-        <h3><small>03</small> <span data-az="Bildiriş">Communicate</span></h3><p><span data-az="Dəyişiklik araşdırılmalıdırsa, bildirişdə müvafiq siqnal və vaxt göstərilə bilər. İnsanların bu mesajı necə başa düşdüyünü öyrənəcəyik.">If a change needs review, a notification could show the relevant signal and time. We’ll test what people understand from that message.</span></p>
-      </article>
-    </div>
-  </section>
+
   <section class="wrap lab" id="lab">
     <div class="monitor">
       <div class="topline">
@@ -135,7 +126,7 @@
       <p><span data-az="AUSSA7 komandası geyilə bilən cihazların infarkt riski olan insanların həkimə daha tez müraciət etməsinə kömək edib-etməyəcəyini araşdırır.">Team AUSSA7 is exploring whether wearable monitoring could help people at risk of a heart attack seek care sooner.</span></p>
     </div>
     <div class="faq">
-      <details open><summary><span data-az="İndiyədək nə hazırlamışıq?">What have we built so far?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p><span data-az="Hazırda işlək prototip bu saytdır. Sayt süni EKQ siqnalları yaradır və müxtəlif mesajlar göstərir. 3D model nəzərdə tutduğumuz dizaynı göstərir. Hələ qoşulmuş cihaz, təlim keçmiş model və klinik nəticələr yoxdur.">The working prototype is this website. It generates synthetic ECG traces and demonstrates different messages. The 3D model shows our proposed design. We have no connected hardware, trained model or clinical results yet.</span></p></details>
+      <details open><summary><span data-az="İndiyədək nə hazırlamışıq?">What have we built so far?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p><span data-az="Hazırda işlək prototip bu saytdır. Sayt süni EKQ siqnalları yaradır və müxtəlif mesajlar göstərir. 3D model nəzərdə tutduğumuz dizaynı göstərir. Hələ qoşulmuş cihaz, təlim keçmiş model və klinik nəticələr yoxdur.">This interactive prototype explores a wearable early warning concept. It generates synthetic ECG traces and demonstrates different messages. The 3D model shows our proposed design. We have no connected hardware, trained model or clinical results yet.</span></p></details>
       <details ><summary><span data-az="CardioGuard infarktı əvvəlcədən müəyyən edə bilərmi?">Can CardioGuard predict a heart attack?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p><span data-az="Xeyr. EKQ-də dəyişikliyin bir çox səbəbi ola bilər. Bu siqnalların infarktı daha tez aşkarlamağa kömək edib-etməyəcəyini klinik tədqiqatlar göstərməlidir. İnfarktdan şübhələnirsinizsə, dərhal təcili yardıma zəng edin.">No. A change in an ECG can have many causes. We need clinical studies to learn whether the proposed signals could help detect heart attacks earlier. If you suspect a heart attack, call local emergency services immediately.</span></p></details>
       <details ><summary><span data-az="Növbəti sınaqlar nədir?">What would we test next?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p><span data-az="Əvvəlcə gündəlik hərəkət zamanı rahatlığı və siqnalın keyfiyyətini yoxlamaq istəyirik. Kardioloqlarla birlikdə hansı siqnalları araşdıracağımızı müəyyən edib nəticələri klinik göstəricilərlə tutuşduracaq, gözdən qaçan halları və yanlış xəbərdarlıqları ölçəcəyik.">First, we want to test comfort and signal quality during daily movement. With cardiologists, we would define which signals to study, compare results with clinical reference data and measure missed events and false alarms.</span></p></details>
       <details ><summary><span data-az="Məlumatlarım necə istifadə olunur?">What happens to my data?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p><span data-az="Demo sağlamlıq qeydlərinə daxil olmur və sensorlara qoşulmur. Brauzerinizdə işləyir. Tətbiq cavablarınızı və CSV faylınızı bizə göndərmir. Yüklədiyiniz faylı paylaşıb-paylaşmamağa özünüz qərar verirsiniz.">The demo doesn’t read health records or connect to sensors. It runs in your browser. The app doesn’t send us your answers or your CSV. You decide whether to share any downloaded file.</span></p></details>

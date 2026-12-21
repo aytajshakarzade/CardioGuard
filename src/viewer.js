@@ -1,3 +1,4 @@
+import {journey} from "./journey.js";
 import * as THREE from 'three';
 import {strap} from './strap.js';
 import {views,pose} from './views.js';
@@ -27,6 +28,7 @@ function flat(){
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
   element('.viewport').append(viewer);
   dialog.showModal();
+  if(!live){try{init()}catch{flat()}}
   choose(Number(b.dataset.view));
 });
 presets.forEach((button,i)=>button.onclick=()=>choose(i));
@@ -135,4 +137,4 @@ function init() {
   new ResizeObserver(size).observe(viewer.querySelector('.stage'));
   goTo(current);
 }
-try {init();} catch (e) { flat(); console.warn('Showing static product views',e.message); }
+try {journey();} catch(e) { console.warn("Using still views",e.message); }

@@ -221,7 +221,7 @@ function buckle(root,angle){
     mesh(group,new RoundedBoxGeometry(.45,.10,.24,4,.045),polymer,0,y);
   mesh(group,new RoundedBoxGeometry(.12,.88,.071,3,.03),metal,0,0,.079);
 }
-export function strap(){
+export function strap(detail=false){
   const root=new THREE.Group();
   mesh(root,bandGeo(),textile);
   buckle(root,3.88);
@@ -247,6 +247,51 @@ export function strap(){
     mesh(pad,capsule(.99,.58,.12,.055),polymer,0,0,-.07);
     mesh(pad,capsule(.88,.48,.075,.032),contact);
     mesh(pod,new RoundedBoxGeometry(.34,.74,.128,4,.056),polymer,s*1.32,0,-.153).rotation.y=s*.38;
+  }
+  if(detail) {
+    const [base, frame, gasket, lens]=pod.children;
+    const board=new THREE.Group();
+    pod.add(board);
+    const pcb=studio('col=vec3(.018,.204,.224)+ice*(.06+.13*top+.14*edge);');
+    const gold=studio('col=vec3(.93,.72,.31)*(.72+.5*gloss(r)+.24*top);');
+    mesh(board,capsule(2.38,.85,.067,.03),pcb);
+    mesh(board,new RoundedBoxGeometry(.53,.53,.1,2,.02),polymer,0,0,.09);
+    mesh(board,new RoundedBoxGeometry(.3,.3,.012,1,.004),metal,0,0,.143);
+    for(const side of [-1,1]){
+      for(let i=0;i<9;i++){
+        const y=(i-4)*.052;
+        mesh(board,new THREE.BoxGeometry(.105,.019,.043),gold,.31*side,y,.083);
+        mesh(board,new THREE.BoxGeometry(i%2?.34:.48,.008,.009),gold,.5*side,y,.068);
+      }
+      for(let i=0;i<4;i++){
+        mesh(board,new RoundedBoxGeometry(.10,.18,.06,1,.012),metal,side*(.48+i*.16),-.19,.09);
+        mesh(board,new THREE.CylinderGeometry(.035,.035,.014,14),gold,side*(.48+i*.16),.26,.07).rotation.x=Math.PI/2;
+      }
+      mesh(board,new THREE.BoxGeometry(.28,.24,.11),polymer,.83*side,.062,.1);
+    }
+    // Retract the strap as a unit, keeping its pads and clasp aligned.
+    const body=new THREE.Group();
+    body.add(...root.children.filter(x=>x!==pod));
+    root.add(body);
+    const arms=pod.children.slice(7,-1);
+    root.userData.explode=amount=>{
+      board.visible=amount>.01;
+      pod.position.z=2.13-amount*3.5;
+      const shrink=1-THREE.MathUtils.smoothstep(amount,0,.53);
+      body.visible=shrink>.002;
+      body.scale.setScalar(shrink);
+      body.position.z=(1-shrink)*-3.1;
+      for(const obj of arms){
+        obj.visible=body.visible;
+        obj.scale.setScalar(shrink);
+      }
+      base.position.z=-.097;
+      frame.position.z=.063+amount*.49;
+      board.position.z=.11+amount*1.02;
+      gasket.position.z=.149+amount*1.85;
+      lens.position.z=.207+amount*2.53;
+    };
+    root.userData.explode(0);
   }
   return root;
 }

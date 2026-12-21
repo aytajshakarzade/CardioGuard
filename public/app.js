@@ -4,7 +4,7 @@ const all = selector => [...document.querySelectorAll(selector)];
 let az = false;
 const word = (en, local) => az ? local : en;
 
-// Navigation and touch-friendly product annotations
+// Navigation
 const nav = $('#links');
 function menu(open) {
   nav.classList.toggle('open',open);
@@ -46,8 +46,8 @@ $('#language').onclick = () => {
   for (const [sel, en, local] of [
     ['#model','3D model. Use arrow keys to rotate, plus or minus to zoom, and Home to reset.','3D model. Oxlarla çevirin, + və − ilə ölçünü dəyişin, Home ilə ilkin görünüşə qayıdın.'],
     ['#in','Zoom in','Yaxınlaşdır'],['#out','Zoom out','Uzaqlaşdır'],['#reset','Reset view','İlkin görünüş'],
-    ['#expand','Open 3D viewer','3D modeli aç'],['#dismiss','Close viewer','Modeli bağla'],
-    ['#menu','Menu','Menyu'], ['.band','Strap','Kəmər'], ['.pod','Sensor','Sensor'],
+    ['#show','Interactive CardioGuard concept','İnteraktiv CardioGuard konsepti'],['#dismiss','Close viewer','Modeli bağla'],
+    ['#menu','Menu','Menyu'],
     ['.segments','Scenario','Ssenari'], ['#close','Close','Bağla'], ['#trace','Synthetic ECG','Süni EKQ']
   ]) $(sel).setAttribute('aria-label',word(en,local));
   $('#reply').setCustomValidity('');
@@ -88,11 +88,11 @@ function drawRibbon(){
   }
   r.setTransform(scale,0,0,scale,0,0);
   r.clearRect(0,0,w,h);
-  const color=mode===2?'#ffc574':'#55f1f2';
+  const color=mode===2?'#cf5318':'#163dfe';
   r.strokeStyle=color;r.lineWidth=1.65;r.lineJoin='round';
-  r.shadowBlur=7;r.shadowColor=color;
+  r.shadowBlur=0;r.shadowColor=color;
   r.beginPath();
-  const duration=w/177;
+  const duration=w/63;
   for(let i=0;i<=w*2;i++){
     const t=end+(i/(2*w)-1)*duration;
     r.lineTo(i/2,h*(.652-Signal.sample(t,mode)*.54));
@@ -101,7 +101,7 @@ function drawRibbon(){
 }
 function paint(force = false) {
   const visible=el=>{const r=el.getBoundingClientRect(); return r.top<innerHeight&&r.bottom>0;};
-  if(visible(ribbon)) drawRibbon();
+  if(!$('.opening').inert && visible(ribbon)) drawRibbon();
   if(!force && !visible(canvas)) return;
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (!w || !h) return;

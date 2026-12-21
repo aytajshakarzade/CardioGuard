@@ -8,7 +8,11 @@ An interactive cardiac monitoring research concept by **AUSSA7**. The English an
 
 ## Explore the device
 
-Drag the wearable to rotate it. Select **Explore in 3D** to see the sensor, electrodes and adjustable band up close. In the expanded view, pinch to zoom or use the zoom controls. With the canvas focused, use arrow keys to rotate, + and − to zoom, Home to reset and Escape to close.
+Scroll through the full-screen introduction to turn the strap over, separate the proposed sensor layers and follow a field of particles into a beating heart. Move the pointer through the particles or tap to send out a ripple. The abstract heart and illustrated circuit board are design studies. Neither depicts measured signals or a finished device.
+
+The sound control plays a synthesized heartbeat. Audio is off at first. Use the pause control to stop automatic 3D motion or enable reduced motion in your device settings for still chapters.
+
+Drag the wearable to rotate it. Select **Explore device** to see the sensor, electrodes and adjustable band up close. In the expanded view, pinch to zoom or use the zoom controls. With the canvas focused, use arrow keys to rotate, + and − to zoom, Home to reset and Escape to close.
 
 The model uses Three.js, a custom woven surface and procedural geometry. On devices without WebGL 2, the viewer switches to four static views rendered from the same model. No external asset server is needed.
 
