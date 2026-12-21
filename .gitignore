@@ -3,3 +3,7 @@ node_modules/
 playwright-report/
 test-results/
 .env
+public/viewer.js*
+public/*.woff2
+public/*-LICENSE.txt
+public/preview.jpg

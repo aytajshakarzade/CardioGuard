@@ -1,30 +1,44 @@
 # CardioGuard
 
-[Open CardioGuard](https://cardioguard-aussa7.onrender.com) · [Try the signal lab](https://cardioguard-aussa7.onrender.com/#lab)
+[Explore the 3D wearable](https://cardioguard-aussa7.onrender.com) · [Try the signal lab](https://cardioguard-aussa7.onrender.com/#lab)
 
-An interactive wearable cardiac monitoring concept by **AUSSA7**. The prototype lets visitors compare cardiac activity at rest, during exercise and during a simulated signal change. The English and Azerbaijani interfaces run entirely in the browser.
+An interactive cardiac monitoring research concept by **AUSSA7**. The English and Azerbaijani interfaces run entirely in the browser.
 
-![Chest strap concept render](public/cardioguard.png)
+![Front view of the 3D chest strap](public/view-0.webp)
 
-## What the prototype demonstrates
+## Explore the device
 
-* Explore the proposed sensor module and chest band through the product hotspots.
-* Switch among three scripted ECG scenarios. Pause playback, change playback speed and export the displayed six-second time window as a CSV.
-* Read the research plan and download a local usability feedback note. Share the file manually only if you choose to.
-* Use the language switch to change between English and Azerbaijani.
+Drag the wearable to rotate it. Select **Explore in 3D** to see the sensor, electrodes and adjustable band up close. In the expanded view, pinch to zoom or use the zoom controls. With the canvas focused, use arrow keys to rotate, + and − to zoom, Home to reset and Escape to close.
+
+The model uses Three.js, a custom woven surface and procedural geometry. On devices without WebGL 2, the viewer switches to four static views rendered from the same model. No external asset server is needed.
+
+## Signal lab
+
+* Compare three scripted ECG scenarios at rest, during movement and after a change in the waveform.
+* Pause playback, adjust speed or export the six-second window as a CSV.
+* Review the research plan and download a local usability note. Sharing the file is up to you.
 
 ## Research boundaries
 
-The device image is an AI-generated design concept. There is no connected device, prediction model, clinical validation, diagnostic service or emergency notification system. The waveform is an illustrative sum of curves, expressed in arbitrary units. Do not use it to make health decisions, train a medical model or evaluate detection accuracy. If you think you may be having a heart attack, contact local emergency services immediately.
+The wearable is a design concept. There is no connected device, trained model, clinical validation or emergency notification service. The waveform uses illustrative curves in arbitrary units. Never use this demo to make health decisions or evaluate detection accuracy. If you suspect a heart attack, contact local emergency services immediately.
 
-The application includes no analytics, external scripts or backend. Answers are kept in the current tab until reload and are never submitted to a server. The hosting provider can process ordinary HTTP requests.
+There is no analytics or data collection backend. Responses stay in the current tab until reload unless downloaded. The hosting provider may process ordinary HTTP requests.
 
-## Run locally
+## Build and run
 
-Open `public/index.html` in a browser, or run `python3 -m http.server 3000 --directory public` and visit http://localhost:3000.
+With Node 22 or 24 installed, run
 
-## Checks and hosting
+```sh
+npm ci --ignore-scripts
+node build.cjs
+python3 -m http.server 3000 --directory public
+```
 
-Run `node tests/signal.cjs` for the synthetic signal checks. For a browser smoke test on Linux x86-64 with Node 22, run `bash check.sh`. This installs build-only Chromium and Playwright packages and checks the interface at desktop and phone widths. No browser dependencies ship to visitors. The deployment step generates a WebP copy of the concept render and a social card in the site output. The PNG remains available for direct local use.
+Visit http://localhost:3000. The build bundles the viewer and copies Manrope variable font files and third-party license notices. Rebuild after changing files in src.
 
-Render serves `public` as a static site from the main branch after checks pass. All assets use relative paths.
+## Verification
+
+- Run `node tests/signal.cjs` for waveform and CSV checks.
+- Run `bash check.sh` on Linux x86-64 for a clean build and browser checks at five viewport sizes in both languages. Set `REQUIRE_3D=1` to require a working WebGL 2 context.
+- Run `node tests/posters.cjs` on Linux x86-64 with Chromium WebGL support to regenerate fallback images after geometry changes.
+- Render runs the checks, generates a social preview and publishes the public directory from the main branch.

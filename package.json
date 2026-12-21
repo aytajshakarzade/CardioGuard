@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.2.8",
+    "@sparticuz/chromium": "140.0.0",
+    "esbuild": "0.25.11",
+    "playwright-core": "1.55.0",
+    "three": "0.180.0"
+  },
+  "name": "cardioguard",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tests/signal.cjs && node tests/browser.cjs",
+    "posters": "node tests/posters.cjs"
+  }
+}

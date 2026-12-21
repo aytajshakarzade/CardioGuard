@@ -11,24 +11,13 @@ function menu(open) {
   $('#menu').setAttribute('aria-expanded',String(open));
 }
 $('#menu').onclick = () => menu(!nav.classList.contains('open'));
-const spots = all('.spot button');
-function expand(b, show) {
-  b.setAttribute('aria-expanded',String(show));
-  b.nextElementSibling.hidden = !show;
-}
-function collapse() { spots.forEach(b => expand(b,false)); }
-spots.forEach(b => b.onclick = () => {
-  const show = b.nextElementSibling.hidden;
-  collapse();
-  expand(b,show);
-});
 document.addEventListener('click', e => {
   if (!e.target.closest('#menu')) menu(false);
-  if (!e.target.closest('.spot')) collapse();
+
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    collapse();
+
     if (nav.classList.contains('open')) $('#menu').focus();
     menu(false);
   }
@@ -53,9 +42,12 @@ $('#language').onclick = () => {
   translations.forEach(([el,en]) => el.textContent = word(en, el.dataset.az));
   $('#language span').textContent = word('AZ','EN');
   $('#language').setAttribute('aria-label',word('Azərbaycan dilinə keç','Switch to English'));
-  $('.product img').alt = word('Concept render of a navy chest strap with a small ECG sensor','EKQ sensoru olan tünd göy sinə kəmərinin konsept təsviri');
+  $('#viewer img').alt = word('Concept render of a navy chest strap with a small ECG sensor','EKQ sensoru olan tünd göy sinə kəmərinin konsept təsviri');
   for (const [sel, en, local] of [
-    ['#menu','Menu','Menyu'], ['.band button','Strap','Kəmər'], ['.pod button','Sensor','Sensor'],
+    ['#model','3D model. Use arrow keys to rotate, plus or minus to zoom, and Home to reset.','3D model. Oxlarla çevirin, + və − ilə ölçünü dəyişin, Home ilə ilkin görünüşə qayıdın.'],
+    ['#in','Zoom in','Yaxınlaşdır'],['#out','Zoom out','Uzaqlaşdır'],['#reset','Reset view','İlkin görünüş'],
+    ['#expand','Open 3D viewer','3D modeli aç'],['#dismiss','Close viewer','Modeli bağla'],
+    ['#menu','Menu','Menyu'], ['.band','Strap','Kəmər'], ['.pod','Sensor','Sensor'],
     ['.segments','Scenario','Ssenari'], ['#close','Close','Bağla'], ['#trace','Synthetic ECG','Süni EKQ']
   ]) $(sel).setAttribute('aria-label',word(en,local));
   $('#reply').setCustomValidity('');
@@ -86,7 +78,31 @@ let speed = 1;
 let end = Signal.seconds;
 const canvas = $('#trace');
 const ctx = canvas.getContext('2d');
-function paint() {
+const ribbon=$('#ribbon');
+function drawRibbon(){
+  const r=ribbon.getContext('2d'),w=ribbon.clientWidth,h=ribbon.clientHeight;
+  if(!w||!h) return;
+  const scale=Math.min(devicePixelRatio,2);
+  if(ribbon.width!==Math.round(w*scale)||ribbon.height!==Math.round(h*scale)){
+    ribbon.width=Math.round(w*scale);ribbon.height=Math.round(h*scale);
+  }
+  r.setTransform(scale,0,0,scale,0,0);
+  r.clearRect(0,0,w,h);
+  const color=mode===2?'#ffc574':'#55f1f2';
+  r.strokeStyle=color;r.lineWidth=1.65;r.lineJoin='round';
+  r.shadowBlur=7;r.shadowColor=color;
+  r.beginPath();
+  const duration=w/177;
+  for(let i=0;i<=w*2;i++){
+    const t=end+(i/(2*w)-1)*duration;
+    r.lineTo(i/2,h*(.652-Signal.sample(t,mode)*.54));
+  }
+  r.stroke();
+}
+function paint(force = false) {
+  const visible=el=>{const r=el.getBoundingClientRect(); return r.top<innerHeight&&r.bottom>0;};
+  if(visible(ribbon)) drawRibbon();
+  if(!force && !visible(canvas)) return;
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (!w || !h) return;
   const scale = Math.min(window.devicePixelRatio || 1,2);
@@ -110,7 +126,7 @@ function paint() {
 }
 function update() {
   const [movement, title, copy] = scenarios[mode];
-  $('#rate').textContent = Signal.rates[mode];
+  $('#rate').textContent = $('#teaserRate').textContent = Signal.rates[mode];
   $('#movement').textContent = word(...movement);
   $('#result').textContent = word(...title);
   $('#explain').textContent = word(...copy);
@@ -134,7 +150,7 @@ let last;
 function frame(now) {
   if(last === undefined) last = now;
   if(now-last >= 32) {
-    if(!paused && !$('dialog').open) {
+    if(!paused && !$('dialog[open]')) {
       end += speed * Math.min(100, now-last)/1000;
       paint();
     }
@@ -143,6 +159,8 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 new ResizeObserver(paint).observe(canvas);
+new ResizeObserver(drawRibbon).observe(ribbon);
+window.addEventListener('scroll',()=>{if(paused)paint()},{passive:true});
 requestAnimationFrame(frame);
 update();
 activeSection();
