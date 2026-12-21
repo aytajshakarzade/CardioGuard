@@ -42,25 +42,6 @@ const {chromium} = require('playwright-core');
       await page.setViewportSize({width:1200,height:630});
       await page.screenshot({path:'public/preview.jpg',type:'jpeg',quality:88,timeout:30000});
     }
-    // Review small, local-only UI proof sheets during this design pass.
-    for (const [width,height] of [[1200,630],[390,875]]) {
-      await page.setViewportSize({width,height});
-      const jpg = width===1200 ? require('fs').readFileSync('public/preview.jpg') : await page.screenshot({type:'jpeg', quality:80, timeout:30000});
-      const data = await page.evaluate(async ({img,width,height})=>{
-        const el = new Image();
-        el.src = 'data:image/jpeg;base64,'+img;
-        await el.decode();
-        const proof = document.createElement('canvas');
-        proof.width = Math.floor(width*.57);
-        proof.height = Math.floor(height*.57);
-        const ctx = proof.getContext('2d');
-        ctx.imageSmoothingQuality='high';
-        ctx.drawImage(el,0,0,proof.width,proof.height);
-        return proof.toDataURL('image/jpeg',.56).split(',')[1];
-      },{img:jpg.toString('base64'),width,height});
-      const chunks=data.match(/.{1,2700}/g);
-      chunks.forEach((part,i)=>console.log('PROOF '+width+' '+i+' '+chunks.length+' '+part));
-    }
     for (const width of [1440,1024,768,390,320]) {
       await page.setViewportSize({width,height:880});
       for (const lang of ['en','az']) {
@@ -118,6 +99,7 @@ const {chromium} = require('playwright-core');
     assert.deepEqual(errors,[]);
     console.log('PASS Chromium layout, menu, hotspots, navigation, scenarios, canvas, language, exports and dialog');
     // Check only the project's own public endpoint, before replacing the current release.
+    if (process.env.RENDER !== "true") return;
     const remote = page;
     await remote.setViewportSize({width:1366,height:768});
     try {
@@ -130,6 +112,9 @@ const {chromium} = require('playwright-core');
       }));
       console.log('Published page preflight', live.status(), ready);
       if (live.ok() && ready.strap === 1536) {
+        console.log('Live product source',await remote.locator('.product img').getAttribute('src'));
+        const share = await remote.request.get('https://cardioguard-aussa7.onrender.com/preview.jpg',{timeout:6500});
+        console.log('Social card response',share.status(),share.headers()['content-type']);
         await remote.locator('.segments button').last().click({timeout:5000});
         console.log('Live signal change reading',await remote.locator('#rate').textContent());
       }
